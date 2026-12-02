@@ -1,0 +1,25 @@
+// Cole em https://dbdiagram.io para gerar a imagem do modelo ER (exporte como PNG)
+Table especialidade {
+  id int [pk, increment]
+  nome varchar(60) [unique, not null]
+}
+Table medico {
+  id int [pk, increment]
+  nome varchar(100) [not null]
+  crm varchar(20) [unique, not null]
+  especialidade_id int [not null, ref: > especialidade.id]
+}
+Table paciente {
+  id int [pk, increment]
+  nome varchar(100) [not null]
+  cpf char(14) [unique, not null]
+  data_nascimento date [not null]
+  telefone varchar(20)
+}
+Table consulta {
+  id int [pk, increment]
+  paciente_id int [not null, ref: > paciente.id]
+  medico_id int [not null, ref: > medico.id]
+  data_hora datetime [not null]
+  status enum('agendada','realizada','cancelada') [not null]
+}
